@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="v  wport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <div class="logo">JobPortal</div>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openModal('loginModal')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Your Next Big Career Move</h1>
+                <p>Connect with top tech companies and streamline your job search. Apply to curated positions with a single click and manage your applications seamlessly.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="openModal('registerModal')">Get Started</button>
+                    <button class="btn btn-outline" onclick="openModal('loginModal')">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h2 class="modal-title">Welcome Back</h2>
+                <button class="close-btn" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="loginMessage"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Login to Account</button>
+                </div>
+                <div class="switch-form">
+                    Don't have an account? <a onclick="switchModal('loginModal', 'registerModal')">Register here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal glass" style="max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2 class="modal-title">Create Account</h2>
+                <button class="close-btn" onclick="closeModal('registerModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="registerMessage"></div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="regDescription">Professional Summary (About You)</label>
+                    <textarea id="regDescription" class="form-control" rows="3" placeholder="Tell companies about your skills..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="regResume">Resume URL</label>
+                    <input type="url" id="regResume" class="form-control" placeholder="https://link-to-your-resume.pdf">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </div>
+                <div class="switch-form">
+                    Already have an account? <a onclick="switchModal('registerModal', 'loginModal')">Login here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Check if already logged in
+        if (localStorage.getItem('jobPortalToken')) {
+            window.location.href = '/dashboard';
+        }
+    </script>
+</body>
+</html>

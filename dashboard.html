@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Job Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <div class="logo">JobPortal</div>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="logout()">Logout <i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container dashboard-container">
+        <!-- Left/Center: Jobs Feed -->
+        <section class="jobs-section">
+            <h2>Recommended Jobs</h2>
+            <div id="jobsLoader" class="loader"></div>
+            <div id="jobsList" class="jobs-list">
+                <!-- Jobs will be populated here by JS -->
+            </div>
+        </section>
+
+        <!-- Right: Profile Sidebar -->
+        <aside class="profile-sidebar">
+            <div class="profile-card glass">
+                <h3 class="profile-name" id="profileName">Loading...</h3>
+                <p class="profile-email" id="profileEmail">loading...</p>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="profileAppliedCount">0</span>
+                        <span class="stat-label">Applied</span>
+                    </div>
+                </div>
+
+                <div class="profile-desc" id="profileDesc">
+                    <!-- User description here -->
+                </div>
+
+                <div class="applications-list">
+                    <h3><i class="fas fa-briefcase"></i> Your Applications</h3>
+                    <div id="applicationsList">
+                        <!-- Applications will be populated here -->
+                        <div class="text-muted" style="font-size: 0.9rem; text-align: center; padding: 20px;">No applications yet. Start applying!</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="main.js"></script>
+    <script>
+        // Protect route
+        if (!localStorage.getItem('jobPortalToken')) {
+            window.location.href = '/';
+        } else {
+            // Load dashboard data
+            document.addEventListener('DOMContentLoaded', () => {
+                loadProfile();
+                loadJobs();
+            });
+        }
+    </script>
+</body>
+</html>
